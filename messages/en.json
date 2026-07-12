@@ -1,0 +1,58 @@
+{
+  "Header": {
+    "title": "UK Energy Mix & EV Charging Optimizer"
+  },
+  "ThemeToggle": {
+    "light": "Light mode",
+    "dark": "Dark mode",
+    "highContrast": "High contrast"
+  },
+  "LocaleSwitcher": {
+    "en": "EN",
+    "pl": "PL",
+    "label": "Change language"
+  },
+  "Dashboard": {
+    "title": "Energy Generation Mix",
+    "description": "Average daily share of each energy source in the UK grid",
+    "loading": "Fetching energy mix data...",
+    "retry": "Retry",
+    "days": {
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "dayAfter": "Day After Tomorrow"
+    },
+    "cleanEnergy": "{percentage}% clean"
+  },
+  "PieChart": {
+    "legendTitle": "Fuel Types",
+    "fuels": {
+      "biomass": "Biomass",
+      "coal": "Coal",
+      "imports": "Imports",
+      "gas": "Gas",
+      "nuclear": "Nuclear",
+      "other": "Other",
+      "hydro": "Hydro",
+      "solar": "Solar",
+      "wind": "Wind"
+    }
+  },
+  "Optimizer": {
+    "title": "EV Charging Optimizer",
+    "description": "Find the best time to charge your EV based on clean energy availability over the next two days",
+    "durationLabel": "Charging Duration",
+    "durationHint": "(1–6 hours)",
+    "hoursUnit": "{count, plural, =1 {hour} other {hours}}",
+    "buttonIdle": "Find Optimal Window",
+    "buttonLoading": "Calculating...",
+    "loading": "Analysing forecast data..."
+  },
+  "ChargingResult": {
+    "title": "Optimal Charging Window Found",
+    "start": "Start",
+    "end": "End",
+    "cleanEnergy": "Clean Energy",
+    "timeFormat": "HH:mm"
+  }
+}

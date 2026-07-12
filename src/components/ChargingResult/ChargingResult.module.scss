@@ -1,0 +1,64 @@
+.resultCard {
+  background: var(--bg-card);
+  border: 1px solid var(--clean-badge-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  animation: fadeIn 0.4s ease both;
+}
+
+.resultHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--clean-badge-text);
+}
+
+.resultTitle {
+  margin: 0;
+}
+
+.resultIcon {
+  font-size: var(--font-size-xl);
+}
+
+.resultGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+@media (min-width: 640px) {
+  .resultGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.resultItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.resultLabel {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: var(--font-weight-semibold);
+}
+
+.resultValue {
+  font-size: var(--font-size-md);
+  color: var(--text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.percentageHighlight {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--clean-badge-text);
+  font-variant-numeric: tabular-nums;
+}

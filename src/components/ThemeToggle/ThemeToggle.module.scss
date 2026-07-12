@@ -1,0 +1,105 @@
+.wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.switcherButton {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  color: var(--text-primary);
+  border-radius: var(--radius-sm);
+  padding: 4px 10px;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+  font-family: var(--font-family);
+
+  &:hover {
+    border-color: var(--text-secondary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  color: inherit;
+}
+
+.chevron {
+  font-size: 10px;
+  margin-left: 2px;
+  transition: transform 0.2s ease;
+  color: var(--text-tertiary);
+
+  &.open {
+    transform: rotate(180deg);
+  }
+}
+
+.dropdownList {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  min-width: 140px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 4px;
+  list-style: none;
+  margin: 0;
+  z-index: 100;
+  animation: dropdownFadeIn 0.2s ease;
+}
+
+.dropdownItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 8px 12px;
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.15s ease;
+  font-family: var(--font-family);
+
+  &:hover,
+  &:focus-visible {
+    background: var(--bg-secondary);
+    outline: none;
+  }
+
+  &.active {
+    background: var(--accent-primary);
+    color: white;
+
+    .chevron {
+      color: white;
+    }
+  }
+}
+
+@keyframes dropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

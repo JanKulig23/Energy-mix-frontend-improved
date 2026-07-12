@@ -1,0 +1,58 @@
+{
+  "Header": {
+    "title": "Miksy Energetyczne UK i Optymalizator Ładowania EV"
+  },
+  "ThemeToggle": {
+    "light": "Tryb jasny",
+    "dark": "Tryb ciemny",
+    "highContrast": "Wysoki kontrast"
+  },
+  "LocaleSwitcher": {
+    "en": "EN",
+    "pl": "PL",
+    "label": "Zmień język"
+  },
+  "Dashboard": {
+    "title": "Miks Energetyczny",
+    "description": "Średni dzienny udział poszczególnych źródeł energii w sieci UK",
+    "loading": "Pobieranie danych o miksie energetycznym...",
+    "retry": "Spróbuj ponownie",
+    "days": {
+      "today": "Dzisiaj",
+      "tomorrow": "Jutro",
+      "dayAfter": "Pojutrze"
+    },
+    "cleanEnergy": "{percentage}% czysta"
+  },
+  "PieChart": {
+    "legendTitle": "Rodzaje Paliw",
+    "fuels": {
+      "biomass": "Biomasa",
+      "coal": "Węgiel",
+      "imports": "Import",
+      "gas": "Gaz",
+      "nuclear": "Atom",
+      "other": "Inne",
+      "hydro": "Woda",
+      "solar": "Słońce",
+      "wind": "Wiatr"
+    }
+  },
+  "Optimizer": {
+    "title": "Optymalizator Ładowania EV",
+    "description": "Znajdź najlepszy czas na ładowanie pojazdu elektrycznego w oparciu o dostępność czystej energii w ciągu najbliższych dwóch dni",
+    "durationLabel": "Czas Ładowania",
+    "durationHint": "(1–6 godzin)",
+    "hoursUnit": "{count, plural, =1 {godzina} =2 {godziny} =3 {godziny} =4 {godziny} other {godzin}}",
+    "buttonIdle": "Znajdź Optymalne Okno",
+    "buttonLoading": "Obliczanie...",
+    "loading": "Analizowanie prognoz..."
+  },
+  "ChargingResult": {
+    "title": "Znaleziono Optymalne Okno Ładowania",
+    "start": "Początek",
+    "end": "Koniec",
+    "cleanEnergy": "Czysta Energia",
+    "timeFormat": "HH:mm"
+  }
+}
