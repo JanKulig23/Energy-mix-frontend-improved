@@ -52,7 +52,7 @@ export async function fetchOptimalCharging(
 /**
  * Custom error class for API request failures.
  */
-export class ApiRequestError extends Error {
+class ApiRequestError extends Error {
   public readonly statusCode: number;
 
   constructor(message: string, statusCode: number) {

@@ -14,4 +14,3 @@ export const chargingHoursSchema = z
   .min(1, "Minimum charging duration is 1 hour")
   .max(6, "Maximum charging duration is 6 hours");
 
-export type ChargingHours = z.infer<typeof chargingHoursSchema>;

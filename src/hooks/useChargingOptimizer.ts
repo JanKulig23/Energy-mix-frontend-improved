@@ -8,7 +8,7 @@ import { fetchOptimalCharging } from "@/services/api";
 import type { OptimalChargingWindow } from "@/types";
 import { useState } from "react";
 
-export const CHARGING_QUERY_KEY = ["optimal-charging"] as const;
+const CHARGING_QUERY_KEY = ["optimal-charging"] as const;
 
 export function useChargingOptimizer() {
   const [hours, setHours] = useState<number | null>(null);
