@@ -2,35 +2,42 @@
 
 // Charging Optimizer — allows the user to select a charging duration
 // (1–6 hours) and find the optimal time window.
-// Uses TanStack Query and Zod validation.
+// Uses React Hook Form, Zod validation, and TanStack Query.
 
-import { useState } from "react";
 import { useChargingOptimizer } from "@/hooks/useChargingOptimizer";
 import { ChargingResult } from "@/components/ChargingResult/ChargingResult";
 import { LoadingSpinner } from "@/components/LoadingSpinner/LoadingSpinner";
 import { ErrorMessage } from "@/components/ErrorMessage/ErrorMessage";
 import { chargingHoursSchema } from "@/validation/schemas";
 import { useTranslations } from "next-intl";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
 import styles from "./ChargingOptimizer.module.scss";
 
+const formSchema = z.object({
+  hours: chargingHoursSchema,
+});
+
+type FormData = z.infer<typeof formSchema>;
+
 export function ChargingOptimizer() {
-  const [hours, setHours] = useState(3);
-  const [validationError, setValidationError] = useState<string | null>(null);
+  const {
+    register,
+    handleSubmit,
+    watch,
+    formState: { errors },
+  } = useForm<FormData>({
+    resolver: zodResolver(formSchema),
+    defaultValues: { hours: 3 },
+  });
+
+  const hours = watch("hours");
   const { data, isLoading, error, calculate } = useChargingOptimizer();
   const t = useTranslations("Optimizer");
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    // Validate with Zod before sending the request
-    const result = chargingHoursSchema.safeParse(hours);
-    if (!result.success) {
-      setValidationError(result.error.issues[0].message);
-      return;
-    }
-
-    setValidationError(null);
-    calculate(result.data);
+  const onSubmit = (formData: FormData) => {
+    calculate(formData.hours);
   };
 
   return (
@@ -42,12 +49,10 @@ export function ChargingOptimizer() {
       <h2 id="charging-optimizer-title" className={styles.sectionTitle}>
         {t("title")}
       </h2>
-      <p className={styles.sectionDescription}>
-        {t("description")}
-      </p>
+      <p className={styles.sectionDescription}>{t("description")}</p>
 
       <div className={styles.formCard}>
-        <form onSubmit={handleSubmit} aria-label={t("durationLabel")}>
+        <form onSubmit={handleSubmit(onSubmit)} aria-label={t("durationLabel")}>
           <div className={styles.inputGroup}>
             <div className={styles.field}>
               <label htmlFor="hours-slider" className={styles.label}>
@@ -65,8 +70,7 @@ export function ChargingOptimizer() {
                 min={1}
                 max={6}
                 step={1}
-                value={hours}
-                onChange={(e) => setHours(Number(e.target.value))}
+                {...register("hours", { valueAsNumber: true })}
                 className={styles.slider}
                 aria-valuemin={1}
                 aria-valuemax={6}
@@ -105,13 +109,13 @@ export function ChargingOptimizer() {
           </div>
         )}
 
-        {validationError && (
+        {errors.hours && (
           <div className={styles.resultWrapper}>
-            <ErrorMessage message={validationError} variant="inline" />
+            <ErrorMessage message={errors.hours.message as string} variant="inline" />
           </div>
         )}
 
-        {error && !validationError && (
+        {error && !errors.hours && (
           <div className={styles.resultWrapper}>
             <ErrorMessage message={error} variant="inline" />
           </div>
