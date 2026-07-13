@@ -1,5 +1,3 @@
-// Loading spinner component.
-
 import styles from "./LoadingSpinner.module.scss";
 
 interface LoadingSpinnerProps {

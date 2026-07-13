@@ -1,8 +1,5 @@
 "use client";
 
-// Energy Mix Dashboard — displays 3 pie charts (today + 2 days)
-// with loading and error states using TanStack Query.
-
 import { useEnergyMix } from "@/hooks/useEnergyMix";
 import { EnergyPieChart } from "@/components/EnergyPieChart/EnergyPieChart";
 import { LoadingSpinner } from "@/components/LoadingSpinner/LoadingSpinner";

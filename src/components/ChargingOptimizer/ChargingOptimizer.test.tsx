@@ -1,5 +1,3 @@
-// Tests for the ChargingOptimizer component.
-
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";

@@ -1,9 +1,5 @@
 "use client";
 
-// Charging Optimizer — allows the user to select a charging duration
-// (1–6 hours) and find the optimal time window.
-// Uses React Hook Form, Zod validation, and TanStack Query.
-
 import { useChargingOptimizer } from "@/hooks/useChargingOptimizer";
 import { ChargingResult } from "@/components/ChargingResult/ChargingResult";
 import { LoadingSpinner } from "@/components/LoadingSpinner/LoadingSpinner";

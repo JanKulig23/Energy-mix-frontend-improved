@@ -1,6 +1,3 @@
-// Shared TypeScript types for the frontend.
-// Mirror the backend's response contracts.
-
 /** Fuel types in the UK energy generation mix. */
 export type FuelType =
   | "biomass"

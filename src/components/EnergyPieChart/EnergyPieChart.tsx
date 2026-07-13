@@ -1,8 +1,5 @@
 "use client";
 
-// Energy Pie Chart — displays the generation mix for a single day
-// as an interactive Recharts pie chart with a custom legend.
-
 import { useMemo, useState, useEffect } from "react";
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts";
 import { Leaf } from "lucide-react";

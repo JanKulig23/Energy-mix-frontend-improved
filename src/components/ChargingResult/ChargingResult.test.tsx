@@ -1,5 +1,3 @@
-// Tests for the ChargingResult component.
-
 import { describe, it, expect } from "vitest";
 import { screen } from "@testing-library/react";
 import { renderWithProviders } from "@/__tests__/utils/test-utils";

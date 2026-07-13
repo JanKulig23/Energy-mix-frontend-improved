@@ -1,9 +1,3 @@
-// Reusable error message component.
-//
-// Two variants:
-//   "card"   — full card with icon and optional retry button
-//   "inline" — compact message bar
-
 import { AlertTriangle } from "lucide-react";
 import styles from "./ErrorMessage.module.scss";
 

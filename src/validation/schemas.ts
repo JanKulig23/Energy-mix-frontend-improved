@@ -1,5 +1,3 @@
-// Zod validation schemas for frontend form inputs.
-
 import { z } from "zod";
 
 /**

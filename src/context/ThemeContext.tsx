@@ -1,11 +1,5 @@
 "use client";
 
-// Theme context & provider — manages light / dark / high-contrast.
-//
-// • Persists user preference in localStorage.
-// • Respects `prefers-color-scheme` on first visit.
-// • Sets `data-theme` attribute on <html> for CSS variable switching.
-
 import {
   createContext,
   useContext,

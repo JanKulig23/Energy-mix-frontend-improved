@@ -1,8 +1,5 @@
 "use client";
 
-// Custom hook for fetching the 3-day energy generation mix
-// using TanStack Query.
-
 import { useQuery } from "@tanstack/react-query";
 import { fetchEnergyMix } from "@/services/api";
 import type { DailyEnergyMix } from "@/types";

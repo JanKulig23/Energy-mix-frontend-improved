@@ -1,5 +1,3 @@
-// API service — centralised backend communication.
-
 import type {
   EnergyMixResponse,
   OptimalChargingResponse,

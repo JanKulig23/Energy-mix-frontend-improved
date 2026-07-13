@@ -1,5 +1,3 @@
-// Tests for the EnergyMixDashboard component.
-
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { screen, waitFor } from "@testing-library/react";
 import { renderWithProviders } from "@/__tests__/utils/test-utils";

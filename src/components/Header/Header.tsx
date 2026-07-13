@@ -1,7 +1,5 @@
 "use client";
 
-// Application header with branding, theme toggle, and locale switch.
-
 import { ThemeToggle } from "@/components/ThemeToggle/ThemeToggle";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher/LocaleSwitcher";
 import { useTranslations } from "next-intl";

@@ -1,8 +1,5 @@
 "use client";
 
-// Custom hook for the optimal charging window calculation
-// using TanStack Query with on-demand fetching.
-
 import { useQuery } from "@tanstack/react-query";
 import { fetchOptimalCharging } from "@/services/api";
 import type { OptimalChargingWindow } from "@/types";

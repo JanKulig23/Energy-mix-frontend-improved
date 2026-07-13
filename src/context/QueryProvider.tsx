@@ -1,7 +1,5 @@
 "use client";
 
-// QueryClient provider wrapper for TanStack Query.
-
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
 

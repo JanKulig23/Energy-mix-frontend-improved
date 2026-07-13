@@ -1,7 +1,5 @@
 "use client";
 
-// Charging Result Component — Displays the optimal charging window
-
 import type { OptimalChargingWindow } from "@/types";
 import { formatShortDateTime } from "@/utils/formatters";
 import { useTranslations } from "next-intl";

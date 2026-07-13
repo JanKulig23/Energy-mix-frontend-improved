@@ -1,8 +1,5 @@
 "use client";
 
-// Main page — assembles the energy mix dashboard and charging
-// optimizer into a single, responsive page layout.
-
 import { EnergyMixDashboard } from "@/components/EnergyMixDashboard/EnergyMixDashboard";
 import { ChargingOptimizer } from "@/components/ChargingOptimizer/ChargingOptimizer";
 

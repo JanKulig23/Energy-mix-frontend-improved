@@ -1,7 +1,3 @@
-/**
- * Formats an ISO date string to a short date.
- * Example: "2026-07-11" → "11 Jul"
- */
 export function formatShortDate(dateString: string): string {
   const date = new Date(dateString + "T00:00:00Z");
   return date.toLocaleDateString("en-GB", {
