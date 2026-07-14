@@ -2,13 +2,18 @@
 
 React (Next.js) frontend for visualizing the UK energy generation mix and finding optimal EV charging windows.
 
+> **Backend Repository:** [Energy-mix-backend](https://github.com/JanKulig23/Energy-mix-backend)
+
 ## Tech Stack
 
-- **Framework**: Next.js 16 (App Router)
+- **Framework**: Next.js (App Router)
 - **Language**: TypeScript
+- **Data Fetching**: TanStack Query
+- **Validation**: Zod + React Hook Form
+- **i18n**: next-intl
 - **Charts**: Recharts
 - **Styling**: CSS Modules + CSS Custom Properties
-- **Testing**: Jest + React Testing Library
+- **Testing**: Vitest + React Testing Library
 
 ## Getting Started
 
