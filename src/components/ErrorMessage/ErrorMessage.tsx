@@ -1,16 +1,10 @@
 import { AlertTriangle } from "lucide-react";
 import styles from "./ErrorMessage.module.scss";
 
-interface ErrorMessageProps {
-  /** Error message to display. */
   message: string;
-  /** Optional retry handler. Shows a "Retry" button when provided. */
   onRetry?: () => void;
-  /** Display variant. Default: "card". */
   variant?: "card" | "inline";
-  /** Optional id for testing. */
   id?: string;
-}
 
 export function ErrorMessage({
   message,

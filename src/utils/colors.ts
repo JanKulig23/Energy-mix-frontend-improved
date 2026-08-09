@@ -1,9 +1,6 @@
 import type { FuelType } from "@/types";
 
-/**
- * Maps each fuel type to its corresponding CSS variable for styling.
- */
-export const FUEL_COLORS: Record<FuelType, string> = {
+export const FUEL_COLORS: Record<string, string> = {
   biomass: "var(--color-biomass)",
   coal: "var(--color-coal)",
   imports: "var(--color-imports)",

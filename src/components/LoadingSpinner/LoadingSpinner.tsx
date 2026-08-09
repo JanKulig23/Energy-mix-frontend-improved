@@ -1,7 +1,6 @@
 import styles from "./LoadingSpinner.module.scss";
 
 interface LoadingSpinnerProps {
-  /** Optional text to display below the spinner. */
   text?: string;
 }
 

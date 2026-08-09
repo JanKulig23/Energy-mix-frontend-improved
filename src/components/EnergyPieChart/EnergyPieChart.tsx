@@ -105,9 +105,7 @@ export function EnergyPieChart({ dayData, index = 0 }: EnergyPieChartProps) {
   const dayLabel = index === 0 ? tDash("days.today") : index === 1 ? tDash("days.tomorrow") : tDash("days.dayAfter");
 
   const RADIAN = Math.PI / 180;
-  const renderCustomizedLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, percent }: any) => {
-    // Hide labels for very small slices to avoid clutter
-    if (percent < 0.05) return null;
+  const renderCustomizedLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, percent }: any) => {    if (percent < 0.03) return null;
 
     const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
     const x = cx + radius * Math.cos(-midAngle * RADIAN);

@@ -6,10 +6,8 @@ import { mockOptimalChargingResult } from "@/__tests__/fixtures/mockData";
 
 describe("ChargingResult", () => {
   it("renders the result card with start time, end time, and percentage", () => {
-    // Given / When
     renderWithProviders(<ChargingResult result={mockOptimalChargingResult} />);
 
-    // Then
     expect(screen.getByText("Optimal Charging Window Found")).toBeInTheDocument();
     expect(screen.getByText("Start")).toBeInTheDocument();
     expect(screen.getByText("End")).toBeInTheDocument();
@@ -18,9 +16,6 @@ describe("ChargingResult", () => {
   });
 
   it("has an accessible region label", () => {
-    // Given / When
-    renderWithProviders(<ChargingResult result={mockOptimalChargingResult} />);
-
     // Then
     const region = screen.getByRole("region", {
       name: "Optimal charging window result",
@@ -31,8 +26,6 @@ describe("ChargingResult", () => {
   it("formats start and end datetimes correctly", () => {
     // Given / When
     renderWithProviders(<ChargingResult result={mockOptimalChargingResult} />);
-
-    // Then
     const resultElement = screen.getByRole("region");
     expect(resultElement.textContent).toContain("12:00");
     expect(resultElement.textContent).toContain("15:00");

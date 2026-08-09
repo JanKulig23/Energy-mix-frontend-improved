@@ -19,30 +19,26 @@ describe("EnergyMixDashboard", () => {
 
     // When
     renderWithProviders(<EnergyMixDashboard />);
+    mockedFetchEnergyMix.mockResolvedValue({ data: mockEnergyMixData });
 
-    // Then
+    renderWithProviders(<EnergyMixDashboard />);
+
     expect(screen.getByText("Energy Generation Mix")).toBeInTheDocument();
   });
 
   it("shows loading state initially", () => {
-    // Given — API promise that never resolves
     mockedFetchEnergyMix.mockReturnValue(new Promise(() => {}));
 
-    // When
     renderWithProviders(<EnergyMixDashboard />);
 
-    // Then
     expect(screen.getByText("Fetching energy mix data...")).toBeInTheDocument();
   });
 
   it("renders three pie chart cards after data loads", async () => {
-    // Given
     mockedFetchEnergyMix.mockResolvedValue({ data: mockEnergyMixData });
 
-    // When
     renderWithProviders(<EnergyMixDashboard />);
 
-    // Then
     await waitFor(() => {
       expect(screen.getByText("Today")).toBeInTheDocument();
     });
@@ -52,13 +48,10 @@ describe("EnergyMixDashboard", () => {
   });
 
   it("displays clean energy percentages", async () => {
-    // Given
     mockedFetchEnergyMix.mockResolvedValue({ data: mockEnergyMixData });
 
-    // When
     renderWithProviders(<EnergyMixDashboard />);
 
-    // Then
     await waitFor(() => {
       expect(screen.getByText(/36\.0% clean/)).toBeInTheDocument();
     });
@@ -67,13 +60,10 @@ describe("EnergyMixDashboard", () => {
   });
 
   it("shows error state with retry button", async () => {
-    // Given
     mockedFetchEnergyMix.mockRejectedValue(new Error("API unavailable"));
 
-    // When
     renderWithProviders(<EnergyMixDashboard />);
 
-    // Then
     await waitFor(() => {
       expect(screen.getByRole("alert")).toBeInTheDocument();
     });

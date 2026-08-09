@@ -6,11 +6,6 @@ export function formatShortDate(dateString: string): string {
     timeZone: "UTC",
   });
 }
-
-/**
- * Formats an ISO datetime string to a short date and time.
- * Example: "2026-07-11T14:00:00Z" → "11 Jul, 14:00"
- */
 export function formatShortDateTime(isoString: string): string {
   const date = new Date(isoString);
   const datePart = date.toLocaleDateString("en-GB", {
@@ -26,10 +21,6 @@ export function formatShortDateTime(isoString: string): string {
   return `${datePart}, ${timePart}`;
 }
 
-/**
- * Formats a number as a percentage string.
- * Example: 35.8 → "35.8%"
- */
-export function formatPercentage(value: number, decimals = 1): string {
+export function formatPercentage(value: number, locale: string): string {
   return `${value.toFixed(decimals)}%`;
 }

@@ -21,19 +21,12 @@ const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 const STORAGE_KEY = "energy-mix-theme";
 const THEME_CYCLE: ThemeMode[] = ["light", "dark", "high-contrast"];
 
-/**
- * Detects the user's system preference for color scheme.
- */
 function getSystemPreference(): ThemeMode {
   if (typeof window === "undefined") return "light";
   return window.matchMedia("(prefers-color-scheme: dark)").matches
     ? "dark"
     : "light";
 }
-
-/**
- * Reads the persisted theme or falls back to system preference.
- */
 function getInitialTheme(): ThemeMode {
   if (typeof window === "undefined") return "light";
 
@@ -49,13 +42,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<ThemeMode>("light");
   const [mounted, setMounted] = useState(false);
 
-  // Initialise on mount (avoids SSR mismatch)
   useEffect(() => {
     setThemeState(getInitialTheme());
     setMounted(true);
   }, []);
 
-  // Apply theme to the document and persist
   useEffect(() => {
     if (!mounted) return;
 
@@ -74,7 +65,6 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  // Prevent flash of wrong theme during SSR
   if (!mounted) {
     return <>{children}</>;
   }
@@ -86,13 +76,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   );
 }
 
-/**
- * Hook to access the current theme and theme-switching functions.
- */
 export function useTheme(): ThemeContextValue {
   const context = useContext(ThemeContext);
   if (!context) {
-    // Return a safe default during SSR/SSG when ThemeProvider is not available
     return {
       theme: "light",
       setTheme: () => {},

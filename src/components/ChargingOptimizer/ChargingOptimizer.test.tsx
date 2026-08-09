@@ -15,33 +15,26 @@ describe("ChargingOptimizer", () => {
   });
 
   it("renders the section title and description", () => {
-    // Given / When
     renderWithProviders(<ChargingOptimizer />);
 
-    // Then
     expect(screen.getByText("EV Charging Optimizer")).toBeInTheDocument();
     expect(screen.getByText(/Find the best time to charge/)).toBeInTheDocument();
   });
 
   it("renders a slider with initial value of 3", () => {
-    // Given / When
     renderWithProviders(<ChargingOptimizer />);
 
-    // Then
     const slider = screen.getByRole("slider");
     expect(slider).toHaveAttribute("aria-valuenow", "3");
   });
 
   it("renders the submit button", () => {
-    // Given / When
     renderWithProviders(<ChargingOptimizer />);
 
-    // Then
     expect(screen.getByText("Find Optimal Window")).toBeInTheDocument();
   });
 
   it("displays result after successful calculation", async () => {
-    // Given
     const user = userEvent.setup();
     mockedFetchOptimalCharging.mockResolvedValue({
       data: mockOptimalChargingResult,
@@ -50,9 +43,9 @@ describe("ChargingOptimizer", () => {
 
     // When
     const button = screen.getByText("Find Optimal Window");
+    const button = screen.getByText("Find Optimal Window");
     await user.click(button);
 
-    // Then
     await waitFor(() => {
       expect(screen.getByText("Optimal Charging Window Found")).toBeInTheDocument();
     });
@@ -61,13 +54,10 @@ describe("ChargingOptimizer", () => {
   });
 
   it("displays error message on API failure", async () => {
-    // Given
     const user = userEvent.setup();
     mockedFetchOptimalCharging.mockRejectedValue(new Error("Network error"));
     renderWithProviders(<ChargingOptimizer />);
 
-    // When
-    const button = screen.getByText("Find Optimal Window");
     await user.click(button);
 
     // Then
